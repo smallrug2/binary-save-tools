@@ -1,5 +1,4 @@
 ﻿Binary Save Decoder + Differ (sigsim_save.py)
-Coded by: Muse Spark (Meta AI assistant)
 Curated by: smallrug2
 License: MIT (see LICENSE file)
 
