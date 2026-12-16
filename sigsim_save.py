@@ -19,6 +19,8 @@ import struct
 import sys
 from pathlib import Path
 
+__version__ = "1.1.0"
+
 MAX_STR_LEN = 256       # sanity cap for a u8-length-prefixed string
 MAX_FIELDS = 100000     # sanity cap for field-count
 MAX_REGIONS = 1 << 31   # sanity cap for payload scans
@@ -288,6 +290,7 @@ def cmd_diff(args):
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Generic structural decoder/differ "
                                  "for length-prefixed binary save files.")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("parse", help="decode and print header/fields/payload summary")
     p.add_argument("savefile", type=Path, help="save file to decode")
